@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { Phone, MapPin, Mail, Linkedin, Github } from 'lucide-react'
 import PageTransition from '../components/PageTransition.jsx'
+import CertificateConveyor from '../components/CertificateConveyor.jsx'
 
 const contact = [
   { icon: Phone, label: '+60 17-283 4234', href: 'tel:+60172834234' },
@@ -350,7 +351,7 @@ export default function About() {
         ))}
       </div>
 
-      {/* Certificates */}
+      {/* Certificates — sushi conveyor belt */}
       <motion.h2
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
@@ -359,25 +360,15 @@ export default function About() {
       >
         Certificates
       </motion.h2>
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 mb-14">
-        {certificates.map((cert, i) => (
-          <motion.a
-            key={cert.name}
-            href={cert.url}
-            target="_blank"
-            rel="noreferrer"
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ delay: i * 0.06, duration: 0.4 }}
-            whileHover={{ y: -4, scale: 1.03 }}
-            className="flex flex-col items-center gap-2 bg-panel border border-white/5 rounded-2xl p-4 text-center hover:border-gold/30 transition-colors"
-          >
-            <img src={cert.image} alt={cert.name} className="w-16 h-16 md:w-20 md:h-20 object-contain" />
-            <span className="text-[11px] font-mono text-ink/80 leading-snug">{cert.name}</span>
-          </motion.a>
-        ))}
-      </div>
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-40px' }}
+        transition={{ duration: 0.6 }}
+        className="mb-14"
+      >
+        <CertificateConveyor certificates={certificates} />
+      </motion.div>
 
       {/* Event experience */}
       <motion.h2

@@ -53,6 +53,12 @@ a, button {
   border-radius: 8px;
 }
 
+/* ── Sushi conveyor belt ──────────────────────────────────── */
+@keyframes conveyorScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-33.3333%); }  /* scroll one full set */
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;

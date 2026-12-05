@@ -151,17 +151,17 @@ export default function Projects() {
       </p>
 
       <h2 className="font-display text-xl text-ink mb-6">
-        Academic-syllabus projects
-      </h2>
-      <div className="mb-16">
-        <ProjectGrid projects={academicProjects} />
-      </div>
-
-      <h2 className="font-display text-xl text-ink mb-6">
         Self-learning projects
       </h2>
       <div className="mb-16">
         <ProjectGrid projects={selfLearningProjects} />
+      </div>
+
+      <h2 className="font-display text-xl text-ink mb-6">
+        Academic-syllabus projects
+      </h2>
+      <div className="mb-16">
+        <ProjectGrid projects={academicProjects} />
       </div>
 
       <h2 className="font-display text-xl text-ink mb-6 flex items-center gap-2">

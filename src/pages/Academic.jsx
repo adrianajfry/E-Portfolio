@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
 import PageTransition from '../components/PageTransition.jsx'
+import AcademicDisks from '../components/AcademicDisks.jsx'
 
 const utmYears = [
   {
@@ -220,7 +221,14 @@ export default function Academic() {
       <h2 className="font-display text-xl text-ink mb-6">
         Universiti Teknologi Malaysia
       </h2>
-      <div className="space-y-4 mb-16">
+
+      {/* Desktop: half-disk ring navigator */}
+      <div className="hidden md:block mb-16">
+        <AcademicDisks data={utmYears} />
+      </div>
+
+      {/* Mobile: accordion fallback */}
+      <div className="md:hidden space-y-4 mb-16">
         {utmYears.map((y) => (
           <YearAccordion
             key={y.year}
